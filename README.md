@@ -195,3 +195,9 @@ python3 scripts/integrate_data.py
 python3 scripts/initial_analysis.py
 python3 scripts/initial_visualization.py
 ```
+
+### Data Cleaning 
+Data cleaning was performed to address data quality issues and standardize the 3 economic datasets before integration. Since the datasets were obtained from different government sources, they contained different file formants, column structures, data representations, and measurement conventions. We implemented dataset-specific cleaning operations using Python and pandas in ```bash scripts/clean_data.py```. The original datasets were preserved in ```data/raw/```, while the cleaned datasets were saved in ```data/processed/```. 
+
+#### Overall Data Quality Improvements 
+Across all 3 datasets, cleaning operations addressed 4 primary data quality dimensions: completeness, consistency, accuracy, and timeliness. Missing observations were identified and documented, inconsistent column names and date formats were standardized, and numerical values were converted into appropriate data types. Duplicate records and reporting dates were checked to present repeated observations from affecting subsequent analysis. Validation checks also identified nonpositive CPI values, negative retail sales values, and unemployment rates outside the expected range. The cleaned datasets were prepared for integration using a common monthly date attribute. Since October 2025 contained missing observations in both the CPI and unemployment datasets, it was excluded during integration through inner joins, leaving 11 complete monthly observations across all 3 datasets. The original raw files were preserved to maintain data traceability and allow the cleaning process to be reproduced by running python ```scripts/clean_data.py```
