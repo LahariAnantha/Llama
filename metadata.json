@@ -1,0 +1,235 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "@id": "https://github.com/LahariAnantha/Llama",
+  "name": "Inflation, Unemployment, and Consumer Spending in the United States (2025): Integrated Monthly Dataset",
+  "alternateName": "Llama IS 477 Final Project Dataset",
+  "description": "An integrated monthly dataset combining the U.S. Consumer Price Index (CPIAUCSL, via FRED), seasonally adjusted Retail Trade and Food Services sales from the U.S. Census Bureau Monthly Retail Trade Survey (category 44X72), and the BLS civilian unemployment rate (LNS14000000). Raw files were acquired programmatically, verified with SHA-256 checksums, profiled, cleaned, and joined on a common monthly date. The integrated file holds 11 complete monthly observations for 2025 (October 2025 is excluded because CPI and unemployment values were unavailable). Summary statistics, a Pearson correlation matrix, and two figures are included. Created for the IS 477 Final Group Project.",
+  "url": "https://github.com/LahariAnantha/Llama",
+  "codeRepository": "https://github.com/LahariAnantha/Llama",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-05",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "conditionsOfAccess": "Derived data, figures and documentation: CC BY 4.0. Source code: MIT License. Raw source data: U.S. Government works in the public domain (17 U.S.C. 105); cite BLS, the U.S. Census Bureau and FRED as sources. See DATA_LICENSE.md.",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Lahari Anantha",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IS 477 Group Llama"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Anjali Penamutcha",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IS 477 Group Llama"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Ananya Kavatekar",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IS 477 Group Llama"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Mihika Johar",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IS 477 Group Llama"
+      }
+    }
+  ],
+  "keywords": [
+    "consumer price index",
+    "inflation",
+    "unemployment rate",
+    "retail sales",
+    "consumer spending",
+    "Monthly Retail Trade Survey",
+    "economic indicators",
+    "data integration",
+    "reproducibility"
+  ],
+  "temporalCoverage": "2025-01-01/2025-12-31",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "United States",
+    "geo": {
+      "@type": "GeoShape",
+      "addressCountry": "US"
+    }
+  },
+  "measurementTechnique": "Programmatic API/CSV acquisition, SHA-256 integrity verification, data profiling, cleaning with pandas, inner join on monthly date, Pearson correlation.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "date",
+      "description": "First day of the observation month (YYYY-MM-DD). Join key across all datasets."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "cpi",
+      "description": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average, seasonally adjusted (CPIAUCSL).",
+      "unitText": "Index 1982-1984=100"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "unemployment_rate",
+      "description": "Civilian unemployment rate, seasonally adjusted (BLS series LNS14000000).",
+      "unitText": "Percent"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sales_millions",
+      "description": "Retail Trade and Food Services sales (MRTS category 44X72, data type SM), seasonally adjusted.",
+      "unitText": "Millions of U.S. dollars"
+    }
+  ],
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCSL)",
+      "identifier": "CPIAUCSL",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "creator": {
+        "@type": "GovernmentOrganization",
+        "name": "U.S. Bureau of Labor Statistics"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Federal Reserve Bank of St. Louis (FRED)"
+      },
+      "license": "https://fred.stlouisfed.org/legal/",
+      "temporalCoverage": "1947-01-01/2026-09-30"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Monthly Retail Trade Survey (MRTS)",
+      "url": "https://www.census.gov/retail/index.html",
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://api.census.gov/data/timeseries/eits/mrts"
+      },
+      "creator": {
+        "@type": "GovernmentOrganization",
+        "name": "U.S. Census Bureau"
+      },
+      "license": "https://www.census.gov/data/developers/terms-of-service.html",
+      "temporalCoverage": "2025-01-01/2025-12-31"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Labor Force Statistics from the Current Population Survey: Unemployment Rate (LNS14000000)",
+      "identifier": "LNS14000000",
+      "url": "https://data.bls.gov/timeseries/LNS14000000",
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://api.bls.gov/publicAPI/v2/timeseries/data/LNS14000000"
+      },
+      "creator": {
+        "@type": "GovernmentOrganization",
+        "name": "U.S. Bureau of Labor Statistics"
+      },
+      "license": "https://www.bls.gov/opub/copyright-information.htm",
+      "temporalCoverage": "2024-01-01/2026-09-30"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "integrated.csv",
+      "description": "CPI, unemployment rate and retail sales joined by month (11 rows, 2025).",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/integrated.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "371 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "cpi_clean.csv",
+      "description": "Cleaned CPI series, January 1947 to September 2026 (956 rows).",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/cpi_clean.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "16493 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "retail_clean.csv",
+      "description": "Cleaned seasonally adjusted Retail Trade and Food Services sales, 2025 (12 rows).",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/retail_clean.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "236 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "unemployment_clean.csv",
+      "description": "Cleaned civilian unemployment rate, January 2024 to September 2026, excluding October 2025 (32 rows).",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/unemployment_clean.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "503 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "summary_statistics.csv",
+      "description": "Descriptive statistics for the three integrated metrics.",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/summary_statistics.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "229 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "correlations.csv",
+      "description": "Pearson correlation matrix for the three integrated metrics.",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/data/processed/correlations.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "117 B"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "cpi_vs_sales.png",
+      "description": "Scatterplot of monthly CPI vs. retail sales, 2025.",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/figures/cpi_vs_sales.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "monthly_metric_trends.png",
+      "description": "Monthly trends of CPI, unemployment and retail sales, 2025.",
+      "contentUrl": "https://github.com/LahariAnantha/Llama/blob/main/figures/monthly_metric_trends.png",
+      "encodingFormat": "image/png"
+    }
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "Llama data workflow",
+    "description": "Python scripts that acquire, verify, profile, clean, integrate, analyze and visualize the data. Run end to end with: python3 scripts/run_all.py",
+    "codeRepository": "https://github.com/LahariAnantha/Llama",
+    "programmingLanguage": {
+      "@type": "ComputerLanguage",
+      "name": "Python",
+      "version": "3.13"
+    },
+    "runtimePlatform": "Python 3.13",
+    "softwareRequirements": [
+      "pandas==2.2.3",
+      "matplotlib==3.10.8",
+      "requests==2.32.5",
+      "numpy==2.5.5"
+    ],
+    "license": "https://opensource.org/licenses/MIT"
+  },
+  "citation": [
+    "U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers: All Items in U.S. City Average [CPIAUCSL], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/CPIAUCSL",
+    "U.S. Census Bureau, Monthly Retail Trade Survey (MRTS), https://www.census.gov/retail/index.html",
+    "U.S. Bureau of Labor Statistics, Labor Force Statistics from the Current Population Survey: Civilian Unemployment Rate (LNS14000000), https://data.bls.gov/timeseries/LNS14000000"
+  ]
+}
