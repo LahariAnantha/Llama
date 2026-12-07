@@ -1,0 +1,5 @@
+,monthly_inflation_pct,year_on_year_inflation_pct,unemployment_rate,sales_growth_pct
+monthly_inflation_pct,1.0,0.858,-0.147,-0.16
+year_on_year_inflation_pct,0.858,1.0,-0.002,-0.057
+unemployment_rate,-0.147,-0.002,1.0,-0.351
+sales_growth_pct,-0.16,-0.057,-0.351,1.0

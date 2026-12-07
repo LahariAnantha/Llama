@@ -6,6 +6,8 @@ import sys
 root = Path(__file__).resolve().parents[1]
 
 scripts = [
+    "acquire_data.py",
+    "verify_integrity.py",
     "profile_data.py",
     "clean_data.py",
     "integrate_data.py",

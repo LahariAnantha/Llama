@@ -71,8 +71,19 @@ def download_mrts_data():
     print(f"Downloaded: {MRTS_FILE}")
 
 
-
 if __name__ == "__main__":
-    download_file(CPI_URL, CPI_FILE)
-    download_bls_data()
-    download_mrts_data()
+    # Updated to ensure that only files that are not currently downloaded are downloaded
+    if not CPI_FILE.exists():
+        download_file(CPI_URL, CPI_FILE)
+    else:
+        print(f"Using existing dataset: {CPI_FILE}")
+
+    if not BLS_FILE.exists():
+        download_bls_data()
+    else:
+        print(f"Using existing dataset: {BLS_FILE}")
+
+    if not MRTS_FILE.exists():
+        download_mrts_data()
+    else:
+        print(f"Using existing dataset: {MRTS_FILE}")

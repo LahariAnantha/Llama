@@ -47,10 +47,13 @@ def check_integrity(file_path):
     with open(checksum_file, "r") as file:
         saved_checksum = file.read().strip()
 
+    ## prior version only printed failure -> return for sucess and failure was  needed
     if current_checksum == saved_checksum:
         print(f"PASS: {file_path} has not changed.")
+        return True
     else:
         print(f"FAIL: {file_path} has changed.")
+        return False
 
 
 
@@ -59,11 +62,14 @@ if __name__ == "__main__":
     unemployment_file = RAW_DATA_DIR / "unemployment.json"
     mrts_file = RAW_DATA_DIR / "mrts.csv"
 
-    verify_file(cpi_file)
-    verify_file(unemployment_file)
-    verify_file(mrts_file)
-
     print("Integrity check:")
-    check_integrity(cpi_file)
-    check_integrity(unemployment_file)
-    check_integrity(mrts_file)
+    # Check integratity function returns true / false
+    results = [
+        check_integrity(cpi_file),
+        check_integrity(unemployment_file),
+        check_integrity(mrts_file)
+    ]
+
+    ## if all checks do not pass -> exit due to file modification -> integrity error
+    if not all(results):
+        raise SystemExit("Dataset integrity verification failed.")
