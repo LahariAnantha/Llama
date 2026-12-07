@@ -197,6 +197,22 @@ python3 scripts/integrate_data.py
 python3 scripts/initial_analysis.py
 python3 scripts/initial_visualization.py
 ```
+### Data Dictionary 
+#### 1. Consumer Prie Index (CPI) Dataset 
+
+**Source:** [Federal Reserve Economic Data (FRED)](https://fred.stlouisfed.org/series/CPIAUCSL)  
+**Series:** `CPIAUCSL`   
+**Cleaned File:** `data/processed/cpi_clean.csv` 
+The CPI dataset measures the average change over time in the prices paid by urban consumers for a representative basket of consumer goods and services.
+
+| Variable | Description | Data Type | Unit / Format |
+|---|---|---|---|
+| `observation_date` | Original reporting date associated with the CPI observation. | Date | `YYYY-MM-DD` |
+| `CPIAUCSL` | Original Consumer Price Index for All Urban Consumers, All Items, U.S. City Average. | Numeric | Index value |
+| `date` | Standardized monthly reporting date, renamed from `observation_date`. | Datetime | `YYYY-MM-DD` |
+| `cpi` | Cleaned CPI value, renamed from `CPIAUCSL`. | Numeric | Index value |
+
+
 
 ### Data Cleaning 
 Data cleaning was performed to address data quality issues and standardize the 3 economic datasets before integration. Since the datasets were obtained from different government sources, they contained different file formants, column structures, data representations, and measurement conventions. We implemented dataset-specific cleaning operations using Python and pandas in ```bash scripts/clean_data.py```. The original datasets were preserved in ```data/raw/```, while the cleaned datasets were saved in ```data/processed/```. 
