@@ -313,8 +313,8 @@ python3 scripts/integrate_data.py
 python3 scripts/initial_analysis.py
 python3 scripts/initial_visualization.py
 ```
-### Data Dictionary 
-#### 1. Consumer Prie Index (CPI) Dataset 
+## Data Dictionary 
+### 1. Consumer Prie Index (CPI) Dataset 
 
 **Source:** [Federal Reserve Economic Data (FRED)](https://fred.stlouisfed.org/series/CPIAUCSL)  
 **Series:** `CPIAUCSL`   
@@ -328,7 +328,7 @@ The CPI dataset measures the average change over time in the prices paid by urba
 | `date` | Standardized monthly reporting date, renamed from `observation_date`. | Datetime | `YYYY-MM-DD` |
 | `cpi` | Cleaned CPI value, renamed from `CPIAUCSL`. | Numeric | Index value |
 
-#### 2. Monthly Retail Trade Survey (MRTS) Dataset 
+### 2. Monthly Retail Trade Survey (MRTS) Dataset 
 **Source:** [U.S. Census Bureau – Monthly Retail Trade Survey](https://www.census.gov/retail/index.html)  
 **Selected Category:** `44X72` – Retail Trade and Food Services  
 **Selected Measure:** `SM` – Monthly Sales  
@@ -347,7 +347,7 @@ The MRTS dataset provides monthly retail sales information across multiple retai
 | `date` | Standardized monthly reporting date, converted from `time`. | Datetime | `YYYY-MM-DD` |
 | `sales_millions` | Cleaned monthly retail and food services sales value, renamed from `cell_value`. | Numeric | Millions of dollars |
 
-#### 3. Civilian Unemployment Rate Dataset
+### 3. Civilian Unemployment Rate Dataset
 
 **Source:** [U.S. Bureau of Labor Statistics (BLS)](https://www.bls.gov/cps/)  
 **Series:** `LNS14000000`  
@@ -365,29 +365,29 @@ The unemployment dataset contains the monthly civilian unemployment rate obtaine
 | `unemployment_rate` | Cleaned civilian unemployment rate, converted from the original `value` field. | Numeric | Percent (%) |
 
 
-### Data Cleaning 
+## Data Cleaning 
 Data cleaning was performed to address data quality issues and standardize the 3 economic datasets before integration. Since the datasets were obtained from different government sources, they contained different file formants, column structures, data representations, and measurement conventions. We implemented dataset-specific cleaning operations using Python and pandas in ```bash scripts/clean_data.py```. The original datasets were preserved in ```data/raw/```, while the cleaned datasets were saved in ```data/processed/```. 
 #### Consumer Price Index (CPI)
 The original CPI dataset was from FRED contained 957 observations, including 1 missing CPI value from October 2025. First, we standardized the column names by converting them to lowercase and renaming observation_date and CPIAUCSL to date and cpi. We converted the date column into a datetime format and CPI values into numeric data types. This ensured that the dataset followed a consistent structure and that its values could be used in subsequent calculations. We them removed exact duplicates rand observation containing missing dates or CPI values. The missing October 2025 observation were excluded rather than replaced with an estimated value to avoid introducing unsupported information. We also validated that all retained CPI values were positive and that each reporting date appeared only once. Observations were sorted chronologically. After cleaning the CPI dataset contained 956 observations covering Jan 1947 to Spet 2026. These operations addressed missing data, inconsistent column naming, data type issues, and potential duplicate and invalid observations. 
 
-#### Monthly Retail Trade Survey
+### Monthly Retail Trade Survey
 The original Census MRTS datasets contained 6,660 records representing multiple retail categories and statistical measures. These included monthly sales amounts, percentage changes, and other measurements that were not all relevant to our research question. to isolate comparable observations, we filtered the dataset using 4 conditions: data_type_code == "SM" to select monthly sales, category_code == "44X72" to select Retail Trade and Food services, seasonally_adj == "yes" to retain seasonally adjusted observations, and error_data == "no" to exclude error statistics. After filtering, we converted the time column into a standardized datetime format and converted cell-value into numeric values, renaming it sales_millions. We retained only the date and sales columns needed for integration. We then removed exact duplicates and observations with missing dates or sales values. We also checked for negative salves values and duplicate reporting dates before sorting the dataset chronologically. These operations reduced the dataset from 6,660 original records to 12 relevant monthly observations covering January through December 2025. This reduction resulted from selecting the statistical series relevant to our research question rather than treating unrelated records as data quality errors. Filtering ensured that the analysis used a consistent measure of seasonally adjusted monthly retail and food services sales in millions of dollars. 
 
-#### Civilian Unemployment Rate 
+### Civilian Unemployment Rate 
 The original BLS unemployment dataset contained 33 monthly observations stored in a nested JSOn structure. We first verified that the API response was successful and extracted the LNS14000000 civilian unemployment rate series. We selected monthly observations using the period codes M01 through M12, excluding non monthly records. The year and month fields were combined into a standardized datetime column, and unemployment values were converted into numeric data types. During cleaning, we identified an unavailable unemployment value for October 2025, represented by a nonnumeric rather than a valid rate. We converted this value into a missing observation and removed it instead of replacing it with 0 or an estimated value. We also removed exact duplicate records, validated that retained unemployment rates fell between 0% and 100%, and check for duplicate reporting dates. Finally, the observations were sorted chronologically. After cleaning, the unemployment dataset contained 32 observations covering January 2024 through September 2026, excluding October 2025. These operations transformed the nested JSON response into a standardized tabular format and ensured that the retained observations contained valid numerical unemployment rates.  
 
-#### Overall Data Quality Improvements 
+### Overall Data Quality Improvements 
 Across all 3 datasets, cleaning operations addressed 4 primary data quality dimensions: completeness, consistency, accuracy, and timeliness. Missing observations were identified and documented, inconsistent column names and date formats were standardized, and numerical values were converted into appropriate data types. Duplicate records and reporting dates were checked to present repeated observations from affecting subsequent analysis. Validation checks also identified nonpositive CPI values, negative retail sales values, and unemployment rates outside the expected range. The cleaned datasets were prepared for integration using a common monthly date attribute. Since October 2025 contained missing observations in both the CPI and unemployment datasets, it was excluded during integration through inner joins, leaving 11 complete monthly observations across all 3 datasets. The original raw files were preserved to maintain data traceability and allow the cleaning process to be reproduced by running python ```scripts/clean_data.py```
 
-### Findings 
+## Findings 
 We conducted exploratory data analysis (EDA) to examine the relationships between the CPI, civilian unemployment rate and the retail sales during 2025. Using Python and Pandas, we developed ```scripts/initial_analysis.py``` to calculate summary statistics and Pearson correlation coefficients for the 3 economic indicators. The analysis used the integrated dataset containing 11 monthly observations, with October 2025 excluded because of missing observations in the CPI and unemployment datasets. The results were saved as summary_statistics.csv and correlations.csv in data/processed/. 
-#### Summary Statistics 
+### Summary Statistics 
 The summary statistics showed that the average CPI value across the 11 observations was 321.96, with values ranging from 318.96 and 326.03. The average unemployment rate was 4.26%, with a minimum of 4.0% and a maximum of 4.5%. Retail sales averaged approximately $695,433.36 million, ranging from $683,772 million to $706,264 million. These results provide an overview of the variation in each economic indicator throughout the observation period. 
-#### Correlation Analysis 
+### Correlation Analysis 
 The Pearson correlation analysis identified positive relationships among all 3 economic indicators. CPI and retail sales had the strongest positive correlation at 0.88, indicating that higher CPI values generally coincided of 0.84. Additionally, unemployment and retail sales had a positive correlation of 0.73, suggesting that higher unemployment rates tended to coincide with higher retail sales during the observation period. These results indicate that the 3 economic indicators moved together to varying degrees throughout the year. However, the correlations represent associations within our sample and do not establish casual relationships. 
-#### Visualizations and Trends 
+### Visualizations and Trends 
 To further explore these relationships, we developed 2 visualizations using ```scripts/intial_visualization.py```. The first visualization, CPI vs Retail Sales (2025), is a scatterplot comparing monthly CPI values with retail sales. The upward pattern of the data points supports the strong positive correlation of 0.88 identified in our analysis. Although the overall relationship is positive, some monthly observations deviate from the general pattern. The second visualization, 2025 CPI, Unemployment, and Retail Sales Trend, compared the monthly movements of all 3 economic indicators throughout 2025. CPI generally increased over the year, rising from approximately 319 in January to 326 in December. Retail sales also increased overall, although they experiences fluctuations, including declines in February and May. Unemployment fluctuates between 4.0% and 4.5%, reaching its highest value in November before decreasing slightly in December. 
-#### Overall Interpretation 
+### Overall Interpretation 
 Overall, our initial analysis positive association among CPI, unemployment, and retail sales, with the strongest relationships occurring between CPI and retail sales. The visualizations provide additional context by illustrating how these indicators changed throughout 2025. However, the findings are limited by the small sample size of 11 monthly observations and the restricted time coverage of the MRTS dataset. Additionally, CPI measures changes in the price level rather than the inflation rate directly. Further analysis using a longer time period and additional economic variables could help determine whether these relationships persist over time. 
 
 ### Future Work 
