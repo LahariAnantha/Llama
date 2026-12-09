@@ -38,40 +38,40 @@ All our three indicators were positively correlated. CPI and retail sales had th
 
 As for our limitations, we are concerned about a few things. These results are primarily exploratory, and should not be generalized for the entire population. The MRTS series we are using covers only 2025, so every result / conclusion is based on 11 observations, and the correlations describe associations in this sample, not causes. Moreover, CPI measures the price level for urban consumers, not the trends for all households, hence it’s hard to generalize these findings to a rural area. To make our analysis better suited, we could extend the time range, analyze percentage changes instead of levels, and add variables such as interest rates and household income to catch for outliers and external factors 
 
-We split the work by different stages. Anjali primarily helped with the acquisition, integrity checks, and profiling part; Lahari did majority of the cleaning; Ananya worked on integration, analysis, and visualization; and I researched the datasets, ethics, and literature. Everyone reviewed the documentation against the code. Individual contributions are visible in the repository's commit history and in StatusReport.md.
 
 # DATA PROFILE
 
 For our datasets, we used three public U.S. government time series, all published monthly and retrieved programmatically by scripts/acquire_data.py. The raw files are stored in data/raw/. Their SHA-256 checksums are in data/checksums/ and are verified by scripts/verify_integrity.py. All three files used passed the verification. The detailed breakdown of our data profiles is given below : 
 
-1.	Consumer Price Index for All Urban Consumers (CPIAUCSL)
-#### Source: Federal Reserve Bank of St. Louis (FRED, https://fred.stlouisfed.org/series/CPIAUCSL), republishing data from the U.S. Bureau of Labor Statistics.
-#### File: data/raw/cpi.csv. Its checksum file is data/checksums/cpi.sha256 (8556b710094027fa4724641d48be620cc37c04abfa15a0c496378cf1146c1549)
-#### Structure: 957 rows and 2 columns. observation_date is the month (YYYY-MM-DD), and CPIAUCSL is the index value (float; 1982-1984 = 100; seasonally adjusted)
-#### Content: This dataset showcases the weighted average change in prices paid by urban consumers for a basket of goods and services. We using it as our inflation indicator - it measures the price levels, not the direct inflation rate.
-#### Key characetristics: One missing value (October 2025). No duplicate rows or dates.
+## 1.	Consumer Price Index for All Urban Consumers (CPIAUCSL)
+- Source: Federal Reserve Bank of St. Louis (FRED, https://fred.stlouisfed.org/series/CPIAUCSL), republishing data from the U.S. Bureau of Labor Statistics.
+- File: data/raw/cpi.csv. Its checksum file is data/checksums/cpi.sha256 (8556b710094027fa4724641d48be620cc37c04abfa15a0c496378cf1146c1549)
+- Structure: 957 rows and 2 columns. observation_date is the month (YYYY-MM-DD), and CPIAUCSL is the index value (float; 1982-1984 = 100; seasonally adjusted)
+- Content: This dataset showcases the weighted average change in prices paid by urban consumers for a basket of goods and services. We using it as our inflation indicator - it measures the price levels, not the direct inflation rate.
+- Key characetristics: One missing value (October 2025). No duplicate rows or dates.
 
-2. Monthly Retail Trade Survey (MRTS)
-#### Source: U.S. Census Bureau (Monthly Retail Trade, https://www.census.gov/retail/data.html), retrieved through the Census Bureau API. The API requires a free key, supplied through the CENSUS_API_KEY environment variable and not stored in the repository.
-#### File: data/raw/mrts.csv. Its checksum file is data/checksums/mrts.sha256 (0a732bb8af80002d4e48c8f018e835158ff0898fc7cbfbe3d782a9637f0867fb).
-#### Structure: 6,660 records in long format with 7 columns and no null values. The columns are data_type_code (the measure, 10 unique values), time_slot_id, seasonally_adj (yes/no), category_code (retail category, 64 unique values), time (month), error_data (yes/no, marks error statistics), and cell_value (the value).
-#### Coverage: January to December 2025.
-#### Content: Each row in the dataset is a combination of measures, categories, adjustment status, and months. The file holds monthly sales, percentage changes, and error statistics. We use only monthly sales for retail trade and food services, while excluding error statistics. This combination of selection gives 12 monthly values in millions of dollars and is our measure of consumer spending.
-#### Key characteristics: cell_value has 6,200 numeric values, 444 (S) values, and 16 Z values. The (S) and Z codes are Census special values, and 544 numeric values are negative. Negative values are valid for some measures, such as percentage changes, so we did not treat them as errors. No duplicate rows were found.
+## 2. Monthly Retail Trade Survey (MRTS)
+- Source: U.S. Census Bureau (Monthly Retail Trade, https://www.census.gov/retail/data.html), retrieved through the Census Bureau API. The API requires a free key, supplied through the CENSUS_API_KEY environment variable and not stored in the repository.
+- File: data/raw/mrts.csv. Its checksum file is data/checksums/mrts.sha256 (0a732bb8af80002d4e48c8f018e835158ff0898fc7cbfbe3d782a9637f0867fb).
+- Structure: 6,660 records in long format with 7 columns and no null values. The columns are data_type_code (the measure, 10 unique values), time_slot_id, seasonally_adj (yes/no), category_code (retail category, 64 unique values), time (month), error_data (yes/no, marks error statistics), and cell_value (the value).
+- Coverage: January to December 2025.
+-  Content: Each row in the dataset is a combination of measures, categories, adjustment status, and months. The file holds monthly sales, percentage changes, and error statistics. We use only monthly sales for retail trade and food services, while excluding error statistics. This combination of selection gives 12 monthly values in millions of dollars and is our measure of consumer spending.
+- Key characteristics: cell_value has 6,200 numeric values, 444 (S) values, and 16 Z values. The (S) and Z codes are Census special values, and 544 numeric values are negative. Negative values are valid for some measures, such as percentage changes, so we did not treat them as errors. No duplicate rows were found.
 
-3. Civilian Unemployment Rate (LNS14000000)
-#### Source: U.S. Bureau of Labor Statistics (Current Population Survey, https://www.bls.gov/cps/), retrieved through the BLS Public Data API.
-#### File: data/raw/unemployment.json. Its checksum file is data/checksums/unemployment.sha256 (0684e2b33eb5cdc53cea3c5ac8579bad35bfa8586db61ec869050120e6976233).
-#### Structure: A nested JSON API response containing one series. Each monthly entry has year, period (M01 to M12), and value. The API returns entries from newest to oldest.
-#### Coverage: 33 monthly observations, January 2024 to September 2026.
-#### Content: The seasonally adjusted percentage unemployment in the American market ( labor force over the age of 16; we use this for the labor market ( unemployment ) factor of our analysis .
-#### Key characteristics: The October 2025 value is "-" rather than a number. We treat it as unavailable. A "latest" field in the response is null for most entries, which is a normal API metadata and not missing data.
+## 3. Civilian Unemployment Rate (LNS14000000)
+- Source: U.S. Bureau of Labor Statistics (Current Population Survey, https://www.bls.gov/cps/), retrieved through the BLS Public Data API.
+- File: data/raw/unemployment.json. Its checksum file is data/checksums/unemployment.sha256 (0684e2b33eb5cdc53cea3c5ac8579bad35bfa8586db61ec869050120e6976233).
+- Structure: A nested JSON API response containing one series. Each monthly entry has year, period (M01 to M12), and value. The API returns entries from newest to oldest.
+- Coverage: 33 monthly observations, January 2024 to September 2026.
+- Content: The seasonally adjusted percentage unemployment in the American market ( labor force over the age of 16; we use this for the labor market ( unemployment ) factor of our analysis .
+- Key characteristics: The October 2025 value is "-" rather than a number. We treat it as unavailable. A "latest" field in the response is null for most entries, which is a normal API metadata and not missing data.
 
 ### Cleaned and integrated data
 
 The cleaning script scripts/clean_data.py produces data/processed/cpi_clean.csv (956 rows), data/processed/retail_clean.csv (12 rows), and data/processed/unemployment_clean.csv (32 rows). scripts/integrate_data.py joins them on month into data/processed/integrated.csv (11 rows; columns date, cpi, unemployment_rate, sales_millions). The structure and join are described in integration_schema.md, and the variables are defined in the data dictionary (data_dictionary.md).
 
-How the datasets relate to our research question
+### How the datasets relate to our research question? 
+
 Our main question wants to analyze how inflation and unemployment effect consumer spending. Each dataset measures one factor: CPI for prices, MRTS sales for spending, and the unemployment rate for current labor market conditions. All these datasets are national, monthly, and seasonally adjusted, so they can be connected together one-to-one on the month with an inner join. However, the 3 datasetes cover very different periods, such as the MRTS part, which only covers 2025. The integrated dataset therefore spans 2025 only, minus the month missing from CPI and unemployment. We have discussed this further under data quality. 
 
 ### Ethical and legal constraints
@@ -94,7 +94,7 @@ Responsible interpretation: The CPI only represents urban consumers; therefore, 
 
 All raw data was assessed using the scripts/profile_data.py, and all results have been recorded in data_quality.md. All steps taken in the subsequent data cleaning were recorded in the cleaning_log.md, and all steps taken to combine the three datasets together, and the subsequent checks for completeness and duplicates of the newly integrated datasets, have been recorded in the Data Cleaning section of this repository. They can also be run using scripts/integrate_data.py. 
 
-#### Accuracy 
+### Accuracy 
 
 All three created dataset files are correct copies of the originally downloaded files, since they all passed the SHA-256 verification (scripts/verify_integrity.py). All individual values were not verified against an external survey or other source in the profile for the respective official source, which we assumed to be correct. We only implemented internal/semantic checks to verify the accuracy of the data. 
 
@@ -106,13 +106,13 @@ MRTS: cell_value held 6,200 numeric values, 444 (S) values, and 16 Z values. The
 
 Interpretation limits: CPI includes an index of only urban consumers' prices (cannot be a right generalization to the rural communities ) , and MRTS measures dollars spent rather than quantities ( an increase could be a result of higher prices ).
 
-#### Completeness
+### Completeness
 
 CPI has 957 records and 1 missing value (October 2025), with no missing months otherwise. MRTS has 6,660 records and 0 nulls across its 7 columns, however 460 values are special codes (444 of them (S), 16 of them (Z)). Unemployment has 33 records and 1 missing value (October 2025, "-"); its "latest" field is null by design.
 
 Only 12 of the 6,660 MRTS records match our question, because the rest are other measures, dates and categories, which are not missing data. October 2025 is missing from both CPI and unemployment. Instead of estimating a value for it, we went ahead and dropped it from our data, so the integrated dataset has 11 of the 12 months in 2025. After integrating the datasets, our checks found 0 missing values and 0 duplicates. However, losing one month mattered to our analysis because the sample is already small, dropping October further cuts the observations by about 8%.
 
-#### Timeliness
+### Timeliness
 
 CPI covers January 1947 to September 2026 and the unemployment dataset covers January 2024 to September 2026 - both have theirs latest observations in September 2026. The MRTS extract we retrieved covers January to December 2025, with its latest observation in December 2025.
 
