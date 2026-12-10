@@ -383,8 +383,34 @@ We conducted exploratory data analysis (EDA) to examine the relationships betwee
 The summary statistics showed that the average CPI value across the 11 observations was 321.96, with values ranging from 318.96 and 326.03. The average unemployment rate was 4.26%, with a minimum of 4.0% and a maximum of 4.5%. Retail sales averaged approximately $695,433.36 million, ranging from $683,772 million to $706,264 million. These results provide an overview of the variation in each economic indicator throughout the observation period. 
 ### Correlation Analysis 
 The Pearson correlation analysis identified positive relationships among all 3 economic indicators. CPI and retail sales had the strongest positive correlation at 0.88, indicating that higher CPI values generally coincided of 0.84. Additionally, unemployment and retail sales had a positive correlation of 0.73, suggesting that higher unemployment rates tended to coincide with higher retail sales during the observation period. These results indicate that the 3 economic indicators moved together to varying degrees throughout the year. However, the correlations represent associations within our sample and do not establish casual relationships. 
+
+### Derived Economic Measures
+To further explore the relationships between economic conditions and consumer spending, we expanded our starting analysis within the [initial analysis script](scripts/initial_analysis.py) to include `derived economic measures`. This was done through using the full [cleaned CPI dataset](data/processed/cpi_clean.csv), to calculate both month-over-month and year-over-year inflation rates. We also adjusted the nominal retail sales using the CPI metric to estimate the inflation-adjusted sales based on the baseline 1982–1984 dollars (which marks the CPI of 100) and calculated their month-over-month percentage growth.
+
+This additional analysis allow us to examine the changes inn prices and actual consumer spending rather than relying only on the original CPI index and nominal retail sales values. The resulting [derived analysis dataset](data/processed/derived_analysis.csv), [change-based summary statistics](data/processed/change_summary_statistics.csv), and [change-based correlation matrix](data/processed/change_correlations.csv) are saved in the [processed data directory](data/processed/).
+
+### Visualizations and Trends
+
+Through our analysis five visualizations were generated through the script [initial visualization script](scripts/initial_visualization.py), to explore the relationships and trends of the original and derived economic indicators.
+
+Here is an overview of those visualizations:
+
+1. **[CPI vs. Retail Sales](figures/cpi_vs_sales.png):** A scatterplot comparing monthly CPI values with nominal retail sales.
+
+2. **[Monthly Metric Trends](figures/monthly_metric_trends.png):** Three time-series plots showcasing the monthly CPI, unemployment rate, and retail sales throughout 2025 concurrently.
+
+3. **[Inflation vs. Real Retail Sales Growth](figures/inflation_vs_real_sales.png):** A scatterplot comparing the year-over-year inflation rate with month-over-month inflation-adjusted retail sales growth.
+
+4. **[Unemployment vs. Real Retail Sales Growth](figures/unemployment_vs_real_sales.png):** A scatterplot comparing the monthly unemployment rate with month-over-month inflation-adjusted retail sales growth.
+
+5. **[Monthly Derived Economic Trends](figures/derived_economic_trends.png):** Three stacked time-series visualization comparing the year-over-year inflation, unemployment rate, and month-over-month real retail sales growth across 2025.
+
+Overall, these derived visualizations provide additional perspective into the economic changes across the time period by examining inflation and inflation-adjusted spending rather than relying soley on the original index and nominal sales values without the added value context. The derived growth measures some un-useable observations because October did not have reported data and month-over-month growth requires a valid preceding observations (therefore November is impacted as well).
+
 ### Visualizations and Trends 
 To further explore these relationships, we developed 2 visualizations using ```scripts/intial_visualization.py```. The first visualization, CPI vs Retail Sales (2025), is a scatterplot comparing monthly CPI values with retail sales. The upward pattern of the data points supports the strong positive correlation of 0.88 identified in our analysis. Although the overall relationship is positive, some monthly observations deviate from the general pattern. The second visualization, 2025 CPI, Unemployment, and Retail Sales Trend, compared the monthly movements of all 3 economic indicators throughout 2025. CPI generally increased over the year, rising from approximately 319 in January to 326 in December. Retail sales also increased overall, although they experiences fluctuations, including declines in February and May. Unemployment fluctuates between 4.0% and 4.5%, reaching its highest value in November before decreasing slightly in December. 
+
+
 ### Overall Interpretation 
 Overall, our initial analysis positive association among CPI, unemployment, and retail sales, with the strongest relationships occurring between CPI and retail sales. The visualizations provide additional context by illustrating how these indicators changed throughout 2025. However, the findings are limited by the small sample size of 11 monthly observations and the restricted time coverage of the MRTS dataset. Additionally, CPI measures changes in the price level rather than the inflation rate directly. Further analysis using a longer time period and additional economic variables could help determine whether these relationships persist over time. 
 
@@ -415,24 +441,31 @@ Federal Reserve Bank of St. Louis. (n.d.). Consumer Price Index for All Urban Co
 ## Quick Access Links
 
 ### Analysis and Visualization
-- [Initial analysis script](scripts/initial_analysis.py)
-- [Visualization script](scripts/initial_visualization.py)
-- [Integrated 2025 dataset](data/processed/integrated.csv)
-- [Derived analysis dataset](data/processed/derived_analysis.csv)
-- [Summary statistics](data/processed/summary_statistics.csv)
-- [Level-based correlation matrix](data/processed/correlations.csv)
-- [Change-based summary statistics](data/processed/change_summary_statistics.csv)
-- [Change-based correlation matrix](data/processed/change_correlations.csv)
-- [CPI vs. retail sales scatterplot](figures/cpi_vs_sales.png)
-- [Monthly CPI, unemployment, and sales trends](figures/monthly_metric_trends.png)
-- [Inflation vs. real retail sales growth](figures/inflation_vs_real_sales.png)
-- [Unemployment vs. real retail sales growth](figures/unemployment_vs_real_sales.png)
-- [Monthly derived economic trends](figures/derived_economic_trends.png)
+
+**Analysis Scripts**
+- [Initial Analysis Script](scripts/initial_analysis.py)
+- [Initial Visualization Script](scripts/initial_visualization.py)
+
+**Processed Datasets**
+- [Integrated 2025 Dataset](data/processed/integrated.csv)
+- [Derived Analysis Dataset](data/processed/derived_analysis.csv)
+- [Summary Statistics](data/processed/summary_statistics.csv)
+- [Level-Based Correlation Matrix](data/processed/correlations.csv)
+- [Change-Based Summary Statistics](data/processed/change_summary_statistics.csv)
+- [Change-Based Correlation Matrix](data/processed/change_correlations.csv)
+
+**Generated Visualizations**
+- [CPI vs. Retail Sales Scatterplot](figures/cpi_vs_sales.png)
+- [Monthly CPI, Unemployment, and Sales Trends](figures/monthly_metric_trends.png)
+- [Inflation vs. Real Retail Sales Growth](figures/inflation_vs_real_sales.png)
+- [Unemployment vs. Real Retail Sales Growth](figures/unemployment_vs_real_sales.png)
+- [Monthly Derived Economic Trends](figures/derived_economic_trends.png)
 
 ### Pipeline and Documentation
-- [Run the complete workflow](scripts/run_all.py)
-- [Data cleaning log](cleaning_log.md)
-- [Data quality report](data_quality.md)
-- [Integration schema](integration_schema.md)
-- [Project plan](ProjectPlan.md)
-- [Project status report](StatusReport.md)
+
+- [Run the Complete Workflow](scripts/run_all.py)
+- [Data Cleaning Log](cleaning_log.md)
+- [Data Quality Report](data_quality.md)
+- [Integration Schema](integration_schema.md)
+- [Project Plan](ProjectPlan.md)
+- [Project Status Report](StatusReport.md)
