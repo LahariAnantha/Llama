@@ -138,8 +138,9 @@ The repository is organized to support reproducibility, data quality assessment,
 
 ## 2. Repository Structure
 
-```text
+## Repository Structure
 
+```text
 Llama/
 ├── data/
 │   ├── raw/
@@ -151,15 +152,21 @@ Llama/
 │   │   ├── mrts.sha256
 │   │   └── unemployment.sha256
 │   └── processed/
+│       ├── change_correlations.csv
+│       ├── change_summary_statistics.csv
+│       ├── correlations.csv
 │       ├── cpi_clean.csv
-│       ├── retail_clean.csv
-│       ├── unemployment_clean.csv
+│       ├── derived_analysis.csv
 │       ├── integrated.csv
+│       ├── retail_clean.csv
 │       ├── summary_statistics.csv
-│       └── correlations.csv
+│       └── unemployment_clean.csv
 ├── figures/
 │   ├── cpi_vs_sales.png
-│   └── monthly_metric_trends.png
+│   ├── derived_economic_trends.png
+│   ├── inflation_vs_real_sales.png
+│   ├── monthly_metric_trends.png
+│   └── unemployment_vs_real_sales.png
 ├── scripts/
 │   ├── acquire_data.py
 │   ├── verify_integrity.py
@@ -169,17 +176,20 @@ Llama/
 │   ├── initial_analysis.py
 │   ├── initial_visualization.py
 │   └── run_all.py
+├── Data_Dictionary.md
+├── Data_License.md
 ├── ProjectPlan.md
-├── StatusReport.md
-├── data_quality.md
-├── integration_schema.md
-├── cleaning_log.md
-├── team_members.md
-├── team dynamics.md
 ├── README.md
-└── requirements.txt
+├── StatusReport.md
+├── cleaning_log.md
+├── data_quality.md
+├── dataset_research
+├── integration_schema.md
+├── metadata.json
+├── requirements.txt
+├── team_dynamics.md
+└── team_members.md
 ```
-
 
 ## 3. Directory Descriptions
 
