@@ -1,4 +1,4 @@
-# Llama
+# Llama - Connecting Economic Indicators to Consumer Spending Patterns
 
 Group Llama for the IS 477 Final Group Project.
 
@@ -41,18 +41,18 @@ As for our limitations, we are concerned about a few things. These results are p
 
 # Data Profile
 
-For our datasets, we used three public U.S. government time series, all published monthly and retrieved programmatically by scripts/acquire_data.py. The raw files are stored in data/raw/. Their SHA-256 checksums are in data/checksums/ and are verified by scripts/verify_integrity.py. All three files used passed the verification. The detailed breakdown of our data profiles is given below : 
+For our datasets, we used three public U.S. government time series, all published monthly and retrieved programmatically by [scripts/acquire_data.py](scripts/acquire_data.py). The raw files are stored in [data/raw/](data/raw/). Their SHA-256 checksums are in data/checksums/ and are verified by scripts/verify_integrity.py. All three files used passed the verification. The detailed breakdown of our data profiles is given below : 
 
 ### 1.	Consumer Price Index for All Urban Consumers (CPIAUCSL)
 - Source: Federal Reserve Bank of St. Louis (FRED, https://fred.stlouisfed.org/series/CPIAUCSL), republishing data from the U.S. Bureau of Labor Statistics.
-- File: data/raw/cpi.csv. Its checksum file is data/checksums/cpi.sha256 (8556b710094027fa4724641d48be620cc37c04abfa15a0c496378cf1146c1549)
+- File: [data/raw/cpi.csv](data/raw/cpi.csv). Its checksum file is [data/checksums/cpi.sha256](data/checksums/cpi.sha256).
 - Structure: 957 rows and 2 columns. observation_date is the month (YYYY-MM-DD), and CPIAUCSL is the index value (float; 1982-1984 = 100; seasonally adjusted)
 - Content: This dataset showcases the weighted average change in prices paid by urban consumers for a basket of goods and services. We using it as our inflation indicator - it measures the price levels, not the direct inflation rate.
 - Key characetristics: One missing value (October 2025). No duplicate rows or dates.
 
 ### 2. Monthly Retail Trade Survey (MRTS)
 - Source: U.S. Census Bureau (Monthly Retail Trade, https://www.census.gov/retail/data.html), retrieved through the Census Bureau API. The API requires a free key, supplied through the CENSUS_API_KEY environment variable and not stored in the repository.
-- File: data/raw/mrts.csv. Its checksum file is data/checksums/mrts.sha256 (0a732bb8af80002d4e48c8f018e835158ff0898fc7cbfbe3d782a9637f0867fb).
+- File: [data/raw/mrts.csv](data/raw/mrts.csv). Its checksum file is [data/checksums/mrts.sha256](data/checksums/mrts.sha256).
 - Structure: 6,660 records in long format with 7 columns and no null values. The columns are data_type_code (the measure, 10 unique values), time_slot_id, seasonally_adj (yes/no), category_code (retail category, 64 unique values), time (month), error_data (yes/no, marks error statistics), and cell_value (the value).
 - Coverage: January to December 2025.
 -  Content: Each row in the dataset is a combination of measures, categories, adjustment status, and months. The file holds monthly sales, percentage changes, and error statistics. We use only monthly sales for retail trade and food services, while excluding error statistics. This combination of selection gives 12 monthly values in millions of dollars and is our measure of consumer spending.
@@ -60,7 +60,7 @@ For our datasets, we used three public U.S. government time series, all publishe
 
 ### 3. Civilian Unemployment Rate (LNS14000000)
 - Source: U.S. Bureau of Labor Statistics (Current Population Survey, https://www.bls.gov/cps/), retrieved through the BLS Public Data API.
-- File: data/raw/unemployment.json. Its checksum file is data/checksums/unemployment.sha256 (0684e2b33eb5cdc53cea3c5ac8579bad35bfa8586db61ec869050120e6976233).
+- File: [data/raw/unemployment.json](data/raw/unemployment.json). Its checksum file is [data/checksums/unemployment.sha256](data/checksums/unemployment.sha256).(0684e2b33eb5cdc53cea3c5ac8579bad35bfa8586db61ec869050120e6976233).
 - Structure: A nested JSON API response containing one series. Each monthly entry has year, period (M01 to M12), and value. The API returns entries from newest to oldest.
 - Coverage: 33 monthly observations, January 2024 to September 2026.
 - Content: The seasonally adjusted percentage unemployment in the American market ( labor force over the age of 16; we use this for the labor market ( unemployment ) factor of our analysis .
@@ -311,6 +311,57 @@ python3 scripts/integrate_data.py
 python3 scripts/initial_analysis.py
 python3 scripts/initial_visualization.py
 ```
+## Data Dictionary 
+### 1. Consumer Prie Index (CPI) Dataset 
+
+**Source:** [Federal Reserve Economic Data (FRED)](https://fred.stlouisfed.org/series/CPIAUCSL)  
+**Series:** `CPIAUCSL`   
+**Cleaned File:** `data/processed/cpi_clean.csv` 
+The CPI dataset measures the average change over time in the prices paid by urban consumers for a representative basket of consumer goods and services.
+
+| Variable | Description | Data Type | Unit / Format |
+|---|---|---|---|
+| `observation_date` | Original reporting date associated with the CPI observation. | Date | `YYYY-MM-DD` |
+| `CPIAUCSL` | Original Consumer Price Index for All Urban Consumers, All Items, U.S. City Average. | Numeric | Index value |
+| `date` | Standardized monthly reporting date, renamed from `observation_date`. | Datetime | `YYYY-MM-DD` |
+| `cpi` | Cleaned CPI value, renamed from `CPIAUCSL`. | Numeric | Index value |
+
+### 2. Monthly Retail Trade Survey (MRTS) Dataset 
+**Source:** [U.S. Census Bureau – Monthly Retail Trade Survey](https://www.census.gov/retail/index.html)  
+**Selected Category:** `44X72` – Retail Trade and Food Services  
+**Selected Measure:** `SM` – Monthly Sales  
+**Cleaned File:** `data/processed/retail_clean.csv`
+
+The MRTS dataset provides monthly retail sales information across multiple retail categories and statistical measures. This project focuses on seasonally adjusted monthly sales for Retail Trade and Food Services.
+
+| Variable | Description | Data Type | Unit / Format |
+|---|---|---|---|
+| `data_type_code` | Identifies the statistical measure reported. The project selects `SM` for monthly sales. | String | Categorical code |
+| `category_code` | Identifies the retail industry or category. The project selects `44X72` for Retail Trade and Food Services. | String | Categorical code |
+| `seasonally_adj` | Indicates whether the reported value is seasonally adjusted. The project retains `yes` observations. | String | Yes/No |
+| `error_data` | Identifies whether the record represents an error statistic. The project retains `no` observations. | String | Yes/No |
+| `time` | Original reporting period for the retail sales observation. | String | `YYYY-MM` |
+| `cell_value` | Original reported statistical value for the selected retail sales observation. | Numeric / String | Millions of dollars |
+| `date` | Standardized monthly reporting date, converted from `time`. | Datetime | `YYYY-MM-DD` |
+| `sales_millions` | Cleaned monthly retail and food services sales value, renamed from `cell_value`. | Numeric | Millions of dollars |
+
+### 3. Civilian Unemployment Rate Dataset
+
+**Source:** [U.S. Bureau of Labor Statistics (BLS)](https://www.bls.gov/cps/)  
+**Series:** `LNS14000000`  
+**Cleaned File:** `data/processed/unemployment_clean.csv`
+
+The unemployment dataset contains the monthly civilian unemployment rate obtained from the Bureau of Labor Statistics.
+
+| Variable | Description | Data Type | Unit / Format |
+|---|---|---|---|
+| `seriesID` | Identifies the BLS economic time series. The project extracts the `LNS14000000` civilian unemployment rate series. | String | Series identifier |
+| `year` | Calendar year associated with the unemployment observation. | Integer | `YYYY` |
+| `period` | Identifies the reporting month using BLS period codes M01 through M12. | String | Monthly code |
+| `value` | Original reported civilian unemployment rate. | Numeric / String | Percentage |
+| `date` | Standardized monthly reporting date constructed from the year and period fields. | Datetime | `YYYY-MM-DD` |
+| `unemployment_rate` | Cleaned civilian unemployment rate, converted from the original `value` field. | Numeric | Percent (%) |
+
 
 ## Data Cleaning 
 Data cleaning was performed to address data quality issues and standardize the 3 economic datasets before integration. Since the datasets were obtained from different government sources, they contained different file formants, column structures, data representations, and measurement conventions. We implemented dataset-specific cleaning operations using Python and pandas in ```bash scripts/clean_data.py```. The original datasets were preserved in ```data/raw/```, while the cleaned datasets were saved in ```data/processed/```. 
