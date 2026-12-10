@@ -411,3 +411,28 @@ U.S. Census Bureau. (n.d.). Monthly Retail Trade Survey (MRTS). https://www.cens
 
 Federal Reserve Bank of St. Louis. (n.d.). Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCSL). FRED. https://fred.stlouisfed.org/series/CPIAUCSL
 
+
+## Quick Access Links
+
+### Analysis and Visualization
+- [Initial analysis script](scripts/initial_analysis.py)
+- [Visualization script](scripts/initial_visualization.py)
+- [Integrated 2025 dataset](data/processed/integrated.csv)
+- [Derived analysis dataset](data/processed/derived_analysis.csv)
+- [Summary statistics](data/processed/summary_statistics.csv)
+- [Level-based correlation matrix](data/processed/correlations.csv)
+- [Change-based summary statistics](data/processed/change_summary_statistics.csv)
+- [Change-based correlation matrix](data/processed/change_correlations.csv)
+- [CPI vs. retail sales scatterplot](figures/cpi_vs_sales.png)
+- [Monthly CPI, unemployment, and sales trends](figures/monthly_metric_trends.png)
+- [Inflation vs. real retail sales growth](figures/inflation_vs_real_sales.png)
+- [Unemployment vs. real retail sales growth](figures/unemployment_vs_real_sales.png)
+- [Monthly derived economic trends](figures/derived_economic_trends.png)
+
+### Pipeline and Documentation
+- [Run the complete workflow](scripts/run_all.py)
+- [Data cleaning log](cleaning_log.md)
+- [Data quality report](data_quality.md)
+- [Integration schema](integration_schema.md)
+- [Project plan](ProjectPlan.md)
+- [Project status report](StatusReport.md)
