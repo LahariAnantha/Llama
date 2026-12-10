@@ -6,7 +6,7 @@ This document describes the data cleaning operations performed on the three data
 
 The purpose of data cleaning is to identify and address initial data quality issues, standardize data formats, and prepare the datasets for further analysis.
 
-Cleaning was performed using `scripts/clean_data.py`, which uses Python and pandas to process each dataset separately.
+Cleaning was performed using [scripts/clean_data.py](scripts/clean_data.py), which uses Python and pandas to process each dataset separately.
 
 Original datasets are preserved in `data/raw/`, while cleaned versions are saved in `data/processed/`.
 
@@ -28,9 +28,9 @@ For the MRTS dataset, 12 records matched the selected research variables. The re
 
 ### 3.1 FRED Consumer Price Index (CPI)
 
-**Source File:** `data/raw/cpi.csv`
+**Source File:** [data/raw/cpi.csv](data/raw/cpi.csv)
 
-**Cleaned File:** `data/processed/cpi_clean.csv`
+**Cleaned File:** [data/processed/cpi_clean.csv](data/processed/cpi_clean.csv)
 
 #### Issues Identified
 
@@ -64,9 +64,9 @@ The validation checks also confirmed that the cleaned dataset did not contain du
 
 ### 3.2 U.S. Census Monthly Retail Trade Survey (MRTS)
 
-**Source File:** `data/raw/mrts.csv`
+**Source File:** [data/raw/mrts.csv](data/raw/mrts.csv)
 
-**Cleaned File:** `data/processed/retail_clean.csv`
+**Cleaned File:** [data/processed/retail_clean.csv](data/processed/retail_clean.csv)
 
 #### Issues Identified
 
@@ -108,9 +108,9 @@ Standardizing dates and numerical values improved consistency across datasets.
 
 ### 3.3 BLS Civilian Unemployment Rate
 
-**Source File:** `data/raw/unemployment.json`
+**Source File:** [data/raw/unemployment.json](data/raw/unemployment.json)
 
-**Cleaned File:** `data/processed/unemployment_clean.csv`
+**Cleaned File:** [data/processed/unemployment_clean.csv](data/processed/unemployment_clean.csv)
 
 #### Issues Identified
 
@@ -197,15 +197,18 @@ Although the initial cleaning process was successful, some limitations remain.
 
 The selected MRTS dataset contains only 12 monthly observations covering January through December 2025. This limits the time period available for analysis.
 
-Additionally, the unemployment dataset contains a missing observation for October 2025. As a result, that month will not be available when using only complete observations across all three datasets.
+Additionally, both the CPI and unemployment datasets contain unavailable observations for October 2025. As a result, October will be excluded when integrating all three datasets using complete observations, leaving 11 monthly observations for the analysis.
 
 These limitations will be considered when interpreting findings. The project will focus on exploratory associations rather than causal conclusions.
+
+Overall, all three datasets contain national-level observations on a monthly basis. This allows them to be aligned using a common monthly date. However, the level of granularity produced by these monthly observations limits the analysis to broader national trends that are an aggregation of very diverse population segments in terms of employement and spending behaviors across seasons. Additionally, the datasets measure different economic indicators that are correleated to some degree, which should be considered when interpreting the integrated results.
+
 
 ## 7. Reproducibility
 
 All cleaning operations are implemented in:
 
-`scripts/clean_data.py`
+[scripts/clean_data.py](scripts/clean_data.py)
 
 The cleaning process can be reproduced by running the following command from the root of the repository:
 
@@ -220,3 +223,29 @@ The script generates the following files:
 - `data/processed/unemployment_clean.csv`
 
 The original source files remain unchanged in `data/raw/`, allowing cleaning operations to be reproduced and reviewed.
+
+
+## 8. Quick Access Links
+
+### Analysis and Visualization
+- [Initial analysis script](scripts/initial_analysis.py)
+- [Visualization script](scripts/initial_visualization.py)
+- [Integrated 2025 dataset](data/processed/integrated.csv)
+- [Derived analysis dataset](data/processed/derived_analysis.csv)
+- [Summary statistics](data/processed/summary_statistics.csv)
+- [Level-based correlation matrix](data/processed/correlations.csv)
+- [Change-based summary statistics](data/processed/change_summary_statistics.csv)
+- [Change-based correlation matrix](data/processed/change_correlations.csv)
+- [CPI vs. retail sales scatterplot](figures/cpi_vs_sales.png)
+- [Monthly CPI, unemployment, and sales trends](figures/monthly_metric_trends.png)
+- [Inflation vs. real retail sales growth](figures/inflation_vs_real_sales.png)
+- [Unemployment vs. real retail sales growth](figures/unemployment_vs_real_sales.png)
+- [Monthly derived economic trends](figures/derived_economic_trends.png)
+
+### Pipeline and Documentation
+- [Run the complete workflow](scripts/run_all.py)
+- [Data cleaning log](cleaning_log.md)
+- [Data quality report](data_quality.md)
+- [Integration schema](integration_schema.md)
+- [Project plan](ProjectPlan.md)
+- [Project status report](StatusReport.md)
